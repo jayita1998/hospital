@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: hospital-backend
+    env: docker
+    rootDir: backend
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+
+  - type: web
+    name: hospital-frontend
+    env: docker
+    rootDir: frontend
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: BACKEND_URL
+        # You can replace this value with your own backend URL after first deploy,
+        # or Render will inject fromService if you configure it that way.
+        value: https://hospital-backend-mx7g.onrender.com
